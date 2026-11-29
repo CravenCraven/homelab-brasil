@@ -1,0 +1,30 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: tutor-create-personas
+  annotations:
+    kustomize.toolkit.fluxcd.io/force: Enabled
+spec:
+  template:
+    spec:
+      containers:
+        - name: ollama
+          image: ollama/ollama:0.12.3
+          env:
+            - name: OLLAMA_HOST
+              value: "http://ollama:11434"
+          volumeMounts:
+            - name: modelfiles
+              mountPath: /modelfiles
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              ollama create tutor-carioca -f /modelfiles/tutor-carioca.Modelfile &&
+              ollama create tutor-corretor -f /modelfiles/tutor-corretor.Modelfile &&
+              ollama create tutor-drill -f /modelfiles/tutor-drill.Modelfile
+      restartPolicy: Never
+      volumes:
+        - name: modelfiles
+          configMap:
+            name: tutor-modelfiles
+  backoffLimit: 4
