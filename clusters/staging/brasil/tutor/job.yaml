@@ -2,6 +2,8 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: tutor-create-personas
+  annotations:
+    kustomize.toolkit.fluxcd.io/force: Enabled
 spec:
   template:
     spec:
