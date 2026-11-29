@@ -39,6 +39,8 @@ spec:
               value: "http://ollama:11434"
             - name: WEBUI_AUTH
               value: "true"
+            - name: ENABLE_SIGNUP
+              value: "false"
           resources:
             requests:
               cpu: "100m"
