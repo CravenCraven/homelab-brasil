@@ -1,0 +1,14 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: corpus-db
+  namespace: monitoring
+spec:
+  namespaceSelector:
+    matchNames:
+      - brasil
+  selector:
+    matchLabels:
+      cnpg.io/cluster: corpus-db
+  podMetricsEndpoints:
+    - port: metrics
