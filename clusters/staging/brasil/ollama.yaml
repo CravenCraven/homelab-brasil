@@ -41,7 +41,7 @@ spec:
               value: "0.0.0.0"
           resources:
             requests:
-              cpu: "4"
+              cpu: "2"
               memory: 8Gi
             limits:
               cpu: "7"
