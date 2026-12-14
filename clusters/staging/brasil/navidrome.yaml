@@ -20,18 +20,6 @@ spec:
     requests:
       storage: 5Gi
 ---
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: navidrome-music
-  namespace: brasil
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 100Gi
----
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -129,8 +117,9 @@ spec:
           persistentVolumeClaim:
             claimName: navidrome-data
         - name: music
-          persistentVolumeClaim:
-            claimName: navidrome-music
+          nfs:
+            server: 10.0.0.195
+            path: /srv/nfs/media-brasil/music
 ---
 apiVersion: v1
 kind: Service
