@@ -38,6 +38,10 @@ spec:
               mountPath: /config
             - name: cache
               mountPath: /cache
+            - name: movies
+              mountPath: /media/movies
+            - name: shows
+              mountPath: /media/shows
           startupProbe:
             httpGet:
               path: /health
@@ -67,3 +71,11 @@ spec:
         - name: cache
           emptyDir:
             sizeLimit: 10Gi
+        - name: movies
+          nfs:
+            server: 10.0.0.195
+            path: /srv/nfs/media-brasil/movies
+        - name: shows
+          nfs:
+            server: 10.0.0.195
+            path: /srv/nfs/media-brasil/shows
