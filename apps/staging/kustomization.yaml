@@ -4,3 +4,4 @@ resources:
   - ../base/fsi-scraper
   - ../base/cloudflared
   - ../base/jellyfin
+  - ../base/audiobookshelf

@@ -14,6 +14,8 @@ data:
       service: http://navidrome.brasil.svc.cluster.local:80
     - hostname: jellyfin-brasil.projectpattie.com
       service: http://jellyfin.jellyfin-brasil.svc.cluster.local:80
+    - hostname: audiobookshelf-brasil.projectpattie.com
+      service: http://audiobookshelf.audiobookshelf-brasil.svc.cluster.local:3005
     - service: http_status:404
 
 
