@@ -3,3 +3,4 @@ kind: Kustomization
 resources:
   - ../base/fsi-scraper
   - ../base/cloudflared
+  - ../base/jellyfin
