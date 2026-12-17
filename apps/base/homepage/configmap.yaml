@@ -1,0 +1,96 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: homepage
+  namespace: homepage-brasil
+data:
+  settings.yaml: |
+    title: homelab-brasil
+    theme: dark
+    color: slate
+    headerStyle: clean
+    layout:
+      Apps:
+        style: row
+        columns: 3
+      Infra:
+        style: row
+        columns: 3
+
+  services.yaml: |
+    - Apps:
+        - Linkding:
+            href: https://links.projectpattie.com
+            description: Bookmarks
+            icon: linkding.png
+        - CommaFeed:
+            href: https://feeds.projectpattie.com
+            description: RSS feeds
+            icon: commafeed.png
+        - n8n:
+            href: https://n8n.projectpattie.com
+            description: Automation
+            icon: n8n.png
+        - Audiobookshelf:
+            href: https://audiobookshelf-brasil.projectpattie.com
+            description: Audiobooks and podcasts
+            icon: audiobookshelf.png
+        - Jellyfin:
+            href: https://jellyfin-brasil.projectpattie.com
+            description: Media server
+            icon: jellyfin.png
+            siteMonitor: http://jellyfin.jellyfin-brasil.svc.cluster.local/health
+
+    - Infra:
+        - Project Pattie:
+            href: https://projectpattie.com
+            description: Build log
+            icon: si-ghost
+        - pgAdmin:
+            href: https://pgadmin.projectpattie.com
+            description: Postgres admin
+            icon: pgadmin.png
+        - Uptime Kuma:
+            href: https://uptime.projectpattie.com
+            description: Uptime monitoring
+            icon: uptime-kuma.png
+        - Vaultwarden:
+            href: https://vault.projectpattie.com
+            description: Passwords
+            icon: vaultwarden.png
+        - Wallabag:
+            href: https://wallabag.projectpattie.com
+            description: Read-it-later
+            icon: wallabag.png
+        - Authentik:
+            href: https://auth.projectpattie.com
+            description: Login and access
+            icon: authentik.png
+        - Grafana:
+            href: https://grafana.projectpattie.com
+            description: Metrics and dashboards
+            icon: grafana.png
+        - Wazuh:
+            href: http://wazuh.projectpattie.com
+            description: Security monitoring
+            icon: wazuh.png
+  widgets.yaml: |
+    - resources:
+        cpu: true
+        memory: true
+        disk: /
+    - search:
+        provider: duckduckgo
+        target: _blank
+
+  bookmarks.yaml: |
+    - Repos:
+        - homelab-kubecraft:
+            - abbr: KC
+              href: https://github.com/CravenCraven/homelab-kubecraft
+        - homelab-brasil:
+            - abbr: BR
+              href: https://github.com/CravenCraven/homelab-brasil
+
+  docker.yaml: ""
+  kubernetes.yaml: ""

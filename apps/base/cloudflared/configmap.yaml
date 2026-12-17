@@ -16,6 +16,6 @@ data:
       service: http://jellyfin.jellyfin-brasil.svc.cluster.local:80
     - hostname: audiobookshelf-brasil.projectpattie.com
       service: http://audiobookshelf.audiobookshelf-brasil.svc.cluster.local:3005
+    - hostname: home-brasil.projectpattie.com
+      service: http://homepage.homepage-brasil.svc.cluster.local:3000
     - service: http_status:404
-
-
