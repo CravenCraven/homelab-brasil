@@ -1,0 +1,106 @@
+# Fichas: flashcards from corpus-db, with audio from the fsi-audio volume.
+# App code lives in CravenCraven/fichas. Image is built by hand for amd64
+# and tagged with the commit, same as fsi-scraper.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fichas
+  namespace: brasil
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fichas
+  template:
+    metadata:
+      labels:
+        app: fichas
+    spec:
+      # Pinned to the Dell because fsi-audio is a local-path volume, and
+      # local-path lives on one node's disk. The mp3s are only on the Dell.
+      nodeSelector:
+        workload: heavy
+      securityContext:
+        # The mp3s on fsi-audio belong to 1000 (fsi-scraper wrote them).
+        # No fsGroup: fichas only reads, so nothing needs to change owners.
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+      containers:
+        - name: fichas
+          image: ghcr.io/cravencraven/fichas:50549d3
+          ports:
+            - containerPort: 8000
+          env:
+            # Same secret and key the fsi-scraper CronJob uses. CNPG puts
+            # the full connection string in `uri`, so nothing to build.
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: corpus-db-app
+                  key: uri
+            - name: AUDIO_DIR
+              value: /audio
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+          volumeMounts:
+            - name: audio
+              mountPath: /audio
+              # Fichas only plays the mp3s. Read-only means it can never
+              # delete or change what fsi-scraper downloaded.
+              readOnly: true
+          # /healthz doesn't touch the database, so a database hiccup
+          # doesn't get the pod restarted.
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            periodSeconds: 30
+            timeoutSeconds: 5
+      volumes:
+        - name: audio
+          persistentVolumeClaim:
+            claimName: fsi-audio
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fichas
+  namespace: brasil
+spec:
+  selector:
+    app: fichas
+  ports:
+    - port: 80
+      targetPort: 8000
+---
+# LAN only, no login for now. Same pattern as musica.brasil.local.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: fichas
+  namespace: brasil
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: fichas.brasil.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: fichas
+                port:
+                  number: 80
