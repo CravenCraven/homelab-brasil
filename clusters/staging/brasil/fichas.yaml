@@ -28,7 +28,7 @@ spec:
         runAsNonRoot: true
       containers:
         - name: fichas
-          image: ghcr.io/cravencraven/fichas:50549d3
+          image: ghcr.io/cravencraven/fichas:946afe7
           ports:
             - containerPort: 8000
           env:
