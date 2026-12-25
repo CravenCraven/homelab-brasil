@@ -52,6 +52,8 @@ spec:
               mountPath: /audiobooks
             - name: podcasts
               mountPath: /podcasts
+            - name: audiobooks-gratis
+              mountPath: /audiobooks-gratis
       volumes:
         - name: config
           persistentVolumeClaim:
@@ -67,3 +69,7 @@ spec:
           nfs:
             server: 10.0.0.195
             path: /srv/nfs/extra/Podcasts
+        - name: audiobooks-gratis
+          nfs:
+            server: 10.0.0.195
+            path: /srv/nfs/extra/Audiobooks
