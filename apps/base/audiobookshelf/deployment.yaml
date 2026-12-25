@@ -64,5 +64,6 @@ spec:
             server: 10.0.0.195
             path: /srv/nfs/media-brasil/audiobooks
         - name: podcasts
-          persistentVolumeClaim:
-            claimName: abs-podcasts
+          nfs:
+            server: 10.0.0.195
+            path: /srv/nfs/extra/Podcasts
